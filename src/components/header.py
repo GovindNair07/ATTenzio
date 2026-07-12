@@ -36,13 +36,13 @@ def header_dashboard():
             display:flex;
             align-items:center;
             justify-content:center;
-            gap:15px;
-            margin-bottom:20px;
+            gap:12px;
+            margin-bottom:10px;
         ">
             <img src="{logo_url}" style="height:85px;" />
             <h1 style="
-                color:white;
-                font-size:42px;
+                color:black;
+                font-size:40px;
                 font-weight:900;
                 margin:0;
                 white-space:nowrap;
