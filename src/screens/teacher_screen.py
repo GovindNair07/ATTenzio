@@ -174,7 +174,7 @@ def teacher_tab_take_attendance():
                             "Name": student['name'],
                             "ID": student['student_id'],
                             "Source": ", ".join(sources) if is_present else "-",
-                            "Status": "✅ Present" if is_present else "❌ Absent"
+                            "Status": "🟢 Present" if is_present else "🔴 Absent"
                         })
 
                         attendance_to_log.append({
@@ -216,8 +216,8 @@ def teacher_tab_manage_subjects():
     if subjects:
         for sub in subjects:
             stats = [
-                ("🫂", "Students", sub['total_students']),
-                ("🕰️", "Classes", sub['total_classes']),
+                ("👥", "Students", sub['total_students']),
+                ("📅", "Classes", sub['total_classes']),
             ]
         def share_btn():
             if st.button(f"Share Code: {sub['name']}", key=f"share_{sub['subject_code']}", icon=":material/share:"):
@@ -273,7 +273,7 @@ def teacher_tab_attendance_records():
     )
 
     summary['Attendance Stats'] = (
-        "✅ " + summary['Present_Count'].astype(str) + " /"
+        "🟢 " + summary['Present_Count'].astype(str) + " /"
         + summary['Total_Count'].astype(str) + ' Students'
     )
 
@@ -323,7 +323,7 @@ def teacher_screen_login():
     with btnc1:
         if st.button('Login', icon=':material/passkey:', shortcut='control+enter', width='stretch'):
             if login_teacher(teacher_username, teacher_pass):
-                st.toast("welcome back!", icon="👋")
+                st.toast("welcome back!", icon="✨")
                 import time
                 time.sleep(1)
                 st.rerun()
